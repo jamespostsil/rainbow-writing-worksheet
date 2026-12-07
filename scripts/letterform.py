@@ -703,6 +703,151 @@ def _lowercase(g, ch):
         hump = g.ridge_route(g.norm([start, arch_top, leg]), head="none", snap=0.01)
         return [g.seg(top, bot), ("poly", g.norm(hump))]
 
+    # x-height top as a fraction of the ink height from the top, for letters
+    # that rise above it (f, h, k): Poppins's x-height is 0.558 em and these
+    # letters sit on the baseline, so the ink bottom is the baseline
+    xh = 1.0 - 0.558 * RENDER_PX / g.h
+
+    def hump_from(stem_run, row, arch_col, leg_run):
+        """n's hump: from just right of a stick, up over the arch and down
+        the leg to the baseline. Rows are fractions of the ink height."""
+        edge = float(_runs(g.mask[int(round(g.t + row * g.h))])[stem_run][1])
+        arch_top = g.col_mid(arch_col, 0)
+        leg = g.run_mid(0.8, leg_run)
+        start = (edge + 2.0, arch_top[1] + 0.13 * g.cap_px)
+        path = g.ridge_route(g.norm([start, arch_top, leg]), head="none", tail="none", snap=0.01)
+        # then straight down the leg's middle to the baseline (running out
+        # along the curve's last direction leaned the end off-centre)
+        return g.norm(path + [g.to_edge((leg[0], leg[1]), DOWN)])
+
+    if ch == "h":
+        # the tall stick down; then from the stick up, over the hump and down
+        top, bot, _ = g.stem(0, (0.05, 0.2))
+        return [g.seg(top, bot), ("poly", hump_from(0, 0.92, 0.62, -1))]
+
+    if ch == "m":
+        # the stick down; then over the first hump and down; then over the
+        # second hump and down
+        top, bot, _ = g.stem(0, (0.6, 0.9))
+        return [g.seg(top, bot), ("poly", hump_from(0, 0.75, 0.3, 1)),
+                ("poly", hump_from(1, 0.75, 0.74, 2))]
+
+    if ch == "r":
+        # the stick down; then from the stick up and over to the end of the arm
+        top, bot, _ = g.stem(0, (0.6, 0.9))
+        edge = float(_runs(g.mask[int(round(g.t + 0.75 * g.h))])[0][1])
+        arm = g.col_mid(0.62, 0)
+        # the arm ends in an upright cut at the right: finish on its middle
+        cut = _runs(g.mask[:, int(round(g.r - 1))])[0]
+        end = (float(g.r), (cut[0] + cut[1]) / 2.0)
+        # start on the arm's middle just right of the stick (starting lower
+        # made the path curl back up into the arm)
+        near = _runs(g.mask[:, int(round(edge + 0.06 * g.w))])[0]
+        start = (edge + 0.06 * g.w, (near[0] + near[1]) / 2.0)
+        path = g.ridge_route(g.norm([start, arm, (end[0] - 0.08 * g.w, end[1])]),
+                             head="none", tail="none", snap=0.01)
+        return [g.seg(top, bot), ("poly", g.norm(path + [end]))]
+
+    if ch == "u":
+        # down, round the bottom and up to the stick; then the stick down
+        top, bot, sx = g.stem(-1, (0.1, 0.3))
+        stick_edge = float(_runs(g.mask[int(round(g.t + 0.25 * g.h))])[-1][0])
+        left = g.run_mid(0.1, 0)
+        bottom = g.col_mid(0.4, -1)
+        end = (stick_edge - 2.0, bottom[1] - 0.13 * g.cap_px)
+        path = g.ridge_route(g.norm([left, bottom, end]), head="edge", tail="none", snap=0.01)
+        return [("poly", g.norm(path)), g.seg(top, bot)]
+
+    if ch in "pq":
+        # p: the stick down past the line, then circle forward to the stick;
+        # q: circle back from the stick, then the stick down past the line
+        side = 0 if ch == "p" else -1
+        top, bot, sx = g.stem(side, (0.78, 0.92))
+        ring = _bowl_ring(g, sx, "left" if ch == "p" else "right")
+        return ([g.seg(top, bot), ("poly", ring)] if ch == "p"
+                else [("poly", ring), g.seg(top, bot)])
+
+    if ch == "g":
+        # circle back from the stick; then the stick down and hook round to
+        # its end at the lower left
+        ring = _bowl_ring(g, 0, "right")
+        # the stick's top is a flat cut: start on its middle, run straight
+        # down the stick past the bowl (following the ink there wobbled where
+        # the bowl joins), then round the hook to the middle of its flat end
+        top, _, sx = g.stem(-1, (0.1, 0.3))
+        below = (sx, g.t + 0.62 * g.h)
+        hook = g.ridge_route([g.norm([below])[0], (0.12, 0.12)],
+                             head="none", tail="face-up")
+        return [("poly", ring), ("poly", g.norm([top] + hook))]
+
+    if ch == "f":
+        # from the end of the hook, over and down the stick; then across
+        # The hook ends in an upright cut at the right: start on its middle.
+        # Round the hook into the stick, then straight down the stick's
+        # middle to the bottom (following the ink there drifted left).
+        _, bot, sx = g.stem(0, (0.6, 0.9))
+        # the hook's end: the rightmost ink in the top fifth (the crossbar
+        # reaches as far right, so the whole glyph's right edge can be the bar)
+        top_band = g.mask[g.t:int(g.t + 0.2 * g.h)]
+        hook_x = int(np.nonzero(top_band.any(axis=0))[0].max())
+        end_col = _runs(g.mask[:, hook_x - 1])[0]
+        start = (float(hook_x), (end_col[0] + end_col[1]) / 2.0)
+        into = (sx, g.t + 0.45 * g.h)
+        hook = g.ridge_route(g.norm([(start[0] - 0.06 * g.w, start[1]), into]),
+                             head="none", tail="none", snap=0.01)
+        path = [start] + hook + [bot]
+        bar = g.col_mid(0.06, 0)
+        return [("poly", g.norm(path)),
+                g.seg(g.to_edge(bar, LEFT), g.to_edge(bar, RIGHT, 0.04 * g.w))]
+
+    if ch == "j":
+        # down and hook back to the left; then a dot
+        import cv2
+        n, labels, stats, cents = cv2.connectedComponentsWithStats(g.mask.astype(np.uint8))
+        parts = sorted(range(1, n), key=lambda k: stats[k][1])       # top first
+        dot, body = parts[0], parts[1]
+        x, y, w, h = (int(v) for v in stats[body][:4])
+        sx = g.run_mid(0.4, -1)[0]
+        top_ny = g.ny(y)
+        # the hook ends in an upright cut at the left: finish on its middle
+        cut = _runs(g.mask[:, int(round(g.l + 1))])[-1]
+        end = (float(g.l), (cut[0] + cut[1]) / 2.0)
+        path = g.ridge_route([(g.nx(sx), top_ny - 0.08), (g.nx(sx), 0.35),
+                              g.norm([(end[0] + 0.12 * g.w, end[1])])[0]],
+                             head="edge", tail="none", snap=0.01)
+        return [("poly", g.norm(path + [end])), ("dot", g.norm([tuple(cents[dot])])[0])]
+
+    if ch == "k":
+        # the tall stick down; then slant in to the stick and slant out
+        top, bot, sx = g.stem(0, (0.05, 0.2))
+        arm = g.line(g.run_mid(xh + 0.25 * (1 - xh), 1), g.run_mid(xh + 0.08 * (1 - xh), 1))
+        leg = g.line(g.run_mid(xh + 0.72 * (1 - xh), 1), g.run_mid(0.95, 1))
+        arm_top = g.to_edge(arm[0], arm[1])
+        stem_edge = float(_runs(g.mask[int(round(g.t + 0.1 * g.h))])[0][1])
+        at_stem = g.meet(arm, ((stem_edge, 0.0), DOWN))
+        at_notch = g.to_edge(arm[0], (-arm[1][0], -arm[1][1]))
+        arm_end = min((at_stem, at_notch),
+                      key=lambda p: math.hypot(p[0] - arm[0][0], p[1] - arm[0][1]))
+        joint = g.meet(leg, arm)
+        return [g.seg(top, bot), g.seg(arm_top, arm_end),
+                g.seg(joint, g.to_edge(leg[0], leg[1]))]
+
+    if ch == "y":
+        # slant down to the middle; then the long slant from the top right
+        # down past the line
+        al = g.line(g.run_mid(0.05, 0), g.run_mid(0.25, 0))
+        ar = g.line(g.run_mid(0.05, 1), g.run_mid(0.25, 1))
+        j = g.meet(al, ar)
+        short = 0.03 * g.h
+        stop = (j[0] - al[1][0] * short, j[1] - al[1][1] * short)
+        rev_ar = (-ar[1][0], -ar[1][1])
+        return [g.seg(g.to_edge(al[0], (-al[1][0], -al[1][1])), stop),
+                g.seg(g.to_edge(ar[0], rev_ar), g.to_edge(ar[0], ar[1]))]
+
+    if ch in "svwxz":
+        # the same shapes as the capitals, measured on the lowercase glyph
+        return strokes_for(ch.upper(), glyph=g)
+
     raise KeyError(ch)
 
 

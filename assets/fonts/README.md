@@ -20,6 +20,15 @@ BY-SA 4.0" on the sheet or in the listing.
 Source: `openmoji-font.zip` from
 https://github.com/hfg-gmuend/openmoji/releases
 
+## Chewy — the one-page alphabet's title
+
+Chewy Regular by Sideshow, **Apache License 2.0** (`Apache-2.0-Chewy.txt`),
+from Google Fonts (github.com/google/fonts, apache/chewy). A rounded,
+bubbly display font, drawn as a black outline the child can color. Only
+the title of `make_alphabet_page.py` uses it. (Fredoka and Baloo 2 were
+tried too: their letters overlap inside the font, which drew stray lines
+in outline mode.)
+
 ## Poppins — the letters and all text
 
 Poppins Regular / SemiBold / Bold, SIL Open Font License.

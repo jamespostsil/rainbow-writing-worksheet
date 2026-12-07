@@ -130,7 +130,7 @@ The code then:
 
 ### Lowercase letters
 
-Ten are built: **a b c d e i l o t n.** Their branches are in `_lowercase()` in `letterform.py`. Poppins's lowercase letters are already school-style (single-storey a and g, round letters made of a circle and a stick), so they use the same font.
+All 26 are built. Their branches are in `_lowercase()` in `letterform.py`. Poppins's lowercase letters are already school-style (single-storey a and g, round letters made of a circle and a stick), so they use the same font.
 
 - **Order:** ball-and-stick print order. Where that order goes back over a stroke already drawn (a's stick runs back down the right side of its circle), the stroke stops where it meets the earlier one, so no dotted line runs on top of another.
 - **Bowls (a, b, d):** `_bowl_ring()` traces the middle of the ring and stops where it reaches the stem. Running the ends sideways to the stem's centre line, as B's bowls do, put a flat jog in a round bowl.
@@ -139,6 +139,8 @@ Ten are built: **a b c d e i l o t n.** Their branches are in `_lowercase()` in 
 - **Asking for them:** lowercase letters with their own table entry stay lowercase (`--letters abc`). Any other lowercase letter is read as its capital (`ñ` asks for `Ñ`).
 
 **Use a small `snap` for marks.** `ridge_route` first moves each waypoint to the thickest ink nearby. The default search radius is 5% of the cap height. Near the cedilla, the thickest ink nearby is the C itself, so the waypoint jumped into the C. The tilde and cedilla use `snap=0.01`.
+
+**The other 16 (2026-12-07):** s v w x z reuse the capitals' branches on the lowercase glyph. h and m reuse n's hump (`hump_from`); each hump now ends straight down its leg's middle, because running out along the curve leaned the end off-centre. p and q are the bowl plus a stick past the line. g is a's ring, then straight down the stick (following the ink wobbled where the bowl joins) and round the hook to its flat end. f starts on the middle of the hook's upright end (found as the rightmost ink in the top fifth: the crossbar reaches as far right, and starting at the glyph's right edge put the path on the bar). j and r end on the middle of their upright end cuts. r's arm starts on the arm's middle just right of the stick (starting lower made it curl back up).
 
 ### Numbers
 
@@ -300,7 +302,6 @@ To support letters like Ŋ, Ɛ and Ɔ, the skill needs a font that has them. For
 
 ## Not built yet
 
-- **The other 16 lowercase letters.** The letters that hang below the baseline (g, j, p, q, y) are the first real test of the space kept for them. f, j and r end in hooks whose end cuts must be named before tracing (see Test 3).
 - **Checked translations.** Seven languages have first-draft page text. A native speaker should check each before real use.
 - **Firmer sources for two stroke directions.** The marks follow published teaching guidance, but it is thin:
   - **É (from the top down):** a French specialist teacher writes that both accents always start at the top and go down ([Alice Genestout](https://alicegenestout-orthopedagogue.fr/les-accents-grave-et-aigu-en-image/)). This is the best-supported of the three.

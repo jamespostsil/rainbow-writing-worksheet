@@ -37,3 +37,9 @@ These are **pasted in as images**, not traced: tracing dropped their mouths and 
 - **A shape that stops reading as its number** (the second 6 looked like a bean).
 
 To fix one, generate again with the faulty drawing as the reference and a specific instruction: "the outline of the 3 has a gap on its left side, under the top curve; close it with one continuous black line". A vague "fix it" fixed only half the problem.
+
+## Letter characters (letters/)
+
+`letters/A.png`, `Z.png`, `lower-a.png`, `lower-z.png`: the cute characters in the bottom corners of the one-page alphabet (`scripts/make_alphabet_page.py`). Same Canva style as the number characters, checked the same way. Lowercase files are named `lower-` because Windows doesn't tell `a.png` from `A.png`. The page draws them in true black, not the page grey.
+
+Faults caught on the way: the first Z's outline was open under its top bar and its right arm floated; a redo lost the style (no legs, tiny face), so the next one passed the A as a second style reference. The first lowercase z was the same tall shape as Z and shaded grey inside; asking for "short and wide, white inside, no grey shading" fixed both.

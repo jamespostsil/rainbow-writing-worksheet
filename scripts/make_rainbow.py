@@ -168,6 +168,22 @@ LETTERS = {
     "n": ("nose", 0x1F443, "down, then over the hump and down"),
     "o": ("octopus", 0x1F419, "circle all the way around"),
     "t": ("turtle", 0x1F422, "down and curve, then across"),
+    "f": ("fish", 0x1F41F, "curve over and down, then across"),
+    "g": ("grapes", 0x1F347, "circle back around, then down and hook"),
+    "h": ("house", 0x1F3E0, "tall down, then over the hump and down"),
+    "j": ("jellyfish", 0x1FABC, "down and hook, then a dot"),
+    "k": ("kite", 0x1FA81, "tall down, slant in, slant out"),
+    "m": ("moon", 0x1F319, "down, over the hump, over the hump"),
+    "p": ("pig", 0x1F437, "down below the line, then circle forward"),
+    "q": ("queen", 0x1FAC5, "circle back around, then down below the line"),
+    "r": ("rabbit", 0x1F430, "down, then up and over"),
+    "s": ("sun", 0x2600, "curve back, curve forward"),
+    "u": ("umbrella", 0x2602, "down, around and up, then down"),
+    "v": ("van", 0x1F690, "slant down, slant up"),
+    "w": ("whale", 0x1F433, "slant down, up, down, up"),
+    "x": ("xylophone", "xylophone", "slant down, slant down"),
+    "y": ("yo-yo", 0x1FA80, "slant down, then a long slant down"),
+    "z": ("zebra", 0x1F993, "across, slant down, across"),
     # Numbers (English). Not in the default alphabet: ask for them with
     # --numbers. The picture is (OpenMoji codepoint, how many) to count, shown
     # beside the number's own character (assets/pictures/numbers/<n>.png)

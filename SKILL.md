@@ -29,6 +29,23 @@ python <SKILL_DIR>/scripts/make_rainbow.py --letters ABCDE --out rainbow-writing
 `--letters` defaults to A-Z. `--title` replaces the heading on every page
 (by default it is "Rainbow writing" in each page's language).
 
+## The whole alphabet on one page
+
+```bash
+python <SKILL_DIR>/scripts/make_alphabet_page.py --out rainbow-letter-alphabet.pdf
+python <SKILL_DIR>/scripts/make_alphabet_page.py --case lower --out rainbow-lowercase-alphabet.pdf
+```
+
+All 26 letters, hollow, in rows packed by each letter's real width (the
+row with narrow I and J takes six, so no letter sits alone), each with small
+dotted strokes and arrows but **no number badges** (at this size they hid
+the letters). Title "Rainbow Letter Alphabet" / "Rainbow Lowercase
+Alphabet" in Chewy (a rounded font) as a black outline to color. Bottom:
+the A and Z characters (lowercase: a and z) in black, with a rainbow and
+cloud between them. Lowercase rows sit on handwriting guide lines.
+James's choices: title and characters true black, no little rainbows by
+the title, no number badges, "following the arrows" in the instructions.
+
 Numbers: `--numbers 0-10` (or a list, `--numbers 3,5,10`). With only
 `--numbers`, no letters are made; give both to mix them in one PDF.
 
@@ -147,6 +164,6 @@ phrases are first drafts: say so when handing pages over.
   letter the font doesn't have; supporting one means changing the font,
   which means re-checking every letter (see ADDING-LETTERS.md).
 - On Windows set `PYTHONIOENCODING=utf-8`, or printing Ñ crashes the script.
-- Lowercase: a b c d e i l o t n are built (`--letters abc` keeps them
-  lowercase), with top/dashed-middle/baseline guide lines and one shared
-  size. The rest are not built yet; see ADDING-LETTERS.md.
+- Lowercase: all 26 are built (`--letters abc` keeps them lowercase), with
+  top/dashed-middle/baseline guide lines and one shared size; g j p q y
+  hang below the baseline.

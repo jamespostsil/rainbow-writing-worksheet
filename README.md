@@ -35,6 +35,15 @@ Besides A to Z, the skill can make **Ñ, Ç, Ü, Å, Ø, Ž, Ł and É**. Each m
 
 To add more letters, see **[ADDING-LETTERS.md](ADDING-LETTERS.md)**.
 
+## The whole alphabet on one page
+
+One page with all 26 letters in rows, each with small dotted strokes and arrows, a bubbly title to color, and cute A and Z characters at the bottom with a rainbow between them. There's a capitals page and a lowercase page (on handwriting lines).
+
+```
+python scripts/make_alphabet_page.py --out rainbow-letter-alphabet.pdf
+python scripts/make_alphabet_page.py --case lower --out rainbow-lowercase-alphabet.pdf
+```
+
 ## Numbers 0 to 10
 
 The skill also makes number pages, 0 to 10. Each has the giant hollow number with numbered strokes, the rainbow, and a cartoon character for that number standing next to that many things to count, with a caption like "three ducks".
@@ -104,7 +113,7 @@ The script prints one line per page. Every line should say `ok`.
 
 ## Limits
 
-- **Ten lowercase letters so far:** a, b, c, d, e, i, l, o, t and n, with handwriting guide lines. Ask for them in lowercase: `--letters abcde`. The other 16 are not built yet.
+- **Lowercase:** all 26, with handwriting guide lines. Ask for them in lowercase: `--letters abcde`.
 - **Many African letters are missing.** The Poppins font doesn't have letters like Ŋ, Ɛ and Ɔ. Supporting them means changing the font. See [ADDING-LETTERS.md](ADDING-LETTERS.md#using-another-font).
 - **Translations are first drafts.** The page text for the seven other languages needs a native speaker's check. To add a language, see [ADDING-LETTERS.md](ADDING-LETTERS.md#step-4-add-the-keyword-picture-and-cue).
 

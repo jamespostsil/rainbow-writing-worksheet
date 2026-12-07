@@ -34,3 +34,10 @@ d  2  lopsided  30  where the bowl joins the stem, as a
 8  1  lopsided  50  where the two passes cross in the waist (an X by design)
 5  1  lopsided  45  where the turn leaves the stem: the ink below includes the stem's foot (checked zoomed: the turn runs along the belly band's middle)
 3  1  doubles   1   the point at the end of the middle bar, where the way in turns back out
+k  2  end       80  the arm stops at the notch where it meets the stick: a corner by design, as K
+k  3  lopsided  32  where the leg leaves the arm (a junction), as K
+v  1  lopsided  78  the sharp point at the bottom, as V
+v  1  doubles   1   the sharp point at the bottom, as V
+w  1  lopsided  92  the sharp points of the zigzag, as W
+w  1  doubles   3   the sharp points of the zigzag, as W
+y  2  lopsided  38  where the long slant passes the end of the short one (a junction), as Y
