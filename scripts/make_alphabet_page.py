@@ -49,11 +49,19 @@ PAGES = {
 
 def bubble_title(c, text, width, y):
     """The title in Chewy, a rounded bubbly font, as a medium black outline
-    filled white so it can be colored. Sized to fill `width`. (Puffing it up
-    with a second outline was too busy; Poppins with a thick outline looked
-    merely bold.)"""
-    size = (width - TITLE_SPACE * (len(text) - 1)) / pdfmetrics.stringWidth(text, "Chewy", 1.0)
-    w = pdfmetrics.stringWidth(text, "Chewy", size) + TITLE_SPACE * (len(text) - 1)
+    filled white so it can be colored. Every page uses the font size that
+    makes "Rainbow Letter Alphabet" fill `width`, so a longer title (the
+    lowercase page's) runs wider instead of coming out smaller; it only
+    shrinks if it would pass the page margins. (Puffing it up with a second
+    outline was too busy; Poppins with a thick outline looked merely bold.)"""
+    def span(t, size):
+        return pdfmetrics.stringWidth(t, "Chewy", size) + TITLE_SPACE * (len(t) - 1)
+    ref = PAGES["upper"]["title"]
+    size = (width - TITLE_SPACE * (len(ref) - 1)) / pdfmetrics.stringWidth(ref, "Chewy", 1.0)
+    room = W - 2 * SIDE
+    if span(text, size) > room:
+        size = (room - TITLE_SPACE * (len(text) - 1)) / pdfmetrics.stringWidth(text, "Chewy", 1.0)
+    w = span(text, size)
     x = (W - w) / 2
     t = c.beginText(x, y)
     t.setFont("Chewy", size)
@@ -230,9 +238,10 @@ def make_page(case, out):
         top = GRID_TOP - r * rh
         if sizer.lower:
             # room above the x-height for tall letters, below for g j p q y
+            # (no handwriting guide lines on this page: James preferred it
+            # clean; guide_lines() is kept for a lined version)
             base = top - rh + (rh - (m.LOWER_TOP - m.LOWER_BOTTOM) * sizer.size) / 2 \
                 - m.LOWER_BOTTOM * sizer.size
-            guide_lines(c, base, sizer.size)
         else:
             base = top - rh + 0.5 * (rh - m.CAP_RATIO * sizer.size) + 3
         x = SIDE + gap / 2
@@ -248,9 +257,15 @@ def make_page(case, out):
             draw_black_image(c, path, cx, band_mid, 128, BAND_TOP - 24)
         else:
             print(f"  no character picture yet: {path}")
-    rx, ry = W / 2 + 14, 36
-    rainbow(c, rx, ry, 30, 11, 6)
-    m.draw_cloud(c, rx - 63, ry - 10, 104)
+    # the cartoon rainbow (Canva, same outline style as the characters);
+    # the plain drawn rainbow and cloud only if that picture is missing
+    picture = os.path.join(ROOT, "assets", "pictures", "rainbow.png")
+    if os.path.exists(picture):
+        draw_black_image(c, picture, W / 2, band_mid, 250, BAND_TOP - 30)
+    else:
+        rx, ry = W / 2 + 14, 36
+        rainbow(c, rx, ry, 30, 11, 6)
+        m.draw_cloud(c, rx - 63, ry - 10, 104)
     c.showPage()
     c.save()
     print("wrote", out)

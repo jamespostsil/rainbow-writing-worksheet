@@ -41,8 +41,10 @@ row with narrow I and J takes six, so no letter sits alone), each with small
 dotted strokes and arrows but **no number badges** (at this size they hid
 the letters). Title "Rainbow Letter Alphabet" / "Rainbow Lowercase
 Alphabet" in Chewy (a rounded font) as a black outline to color. Bottom:
-the A and Z characters (lowercase: a and z) in black, with a rainbow and
-cloud between them. Lowercase rows sit on handwriting guide lines.
+the A and Z characters (lowercase: a and z) in black, with a cartoon
+rainbow between them (`assets/pictures/rainbow.png`, Canva, same style).
+No guide lines on the lowercase page (James preferred it clean). Both
+titles use the same font size; the longer lowercase title runs wider.
 James's choices: title and characters true black, no little rainbows by
 the title, no number badges, "following the arrows" in the instructions.
 Arrowheads: filled, a little smaller, and each stroke stops about one dot

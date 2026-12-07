@@ -37,7 +37,7 @@ To add more letters, see **[ADDING-LETTERS.md](ADDING-LETTERS.md)**.
 
 ## The whole alphabet on one page
 
-One page with all 26 letters in rows, each with small dotted strokes and arrows, a bubbly title to color, and cute A and Z characters at the bottom with a rainbow between them. There's a capitals page and a lowercase page (on handwriting lines).
+One page with all 26 letters in rows, each with small dotted strokes and arrows, a bubbly title to color, and cute A and Z characters at the bottom with a rainbow between them. There's a capitals page and a lowercase page.
 
 ```
 python scripts/make_alphabet_page.py --out rainbow-letter-alphabet.pdf
