@@ -132,6 +132,11 @@ def draw_letter(c, ch, cx, base_y, size):
             c.setFillColor(m.GUIDE)
             c.circle(pts[0][0], pts[0][1], 2.2, stroke=0, fill=1)
             continue
+        # End the dots (and put the arrowhead) a little before the stroke's
+        # true end: at full length the arrows ran into the letter's outline
+        # and into each other where two strokes end together.
+        if ARROW["back"]:
+            pts = list(reversed(m.trim_start(list(reversed(pts)), ARROW["back"]))) or pts
         c.setStrokeColor(m.GUIDE)
         c.setLineWidth(1.7)
         c.setLineCap(1)
@@ -147,7 +152,10 @@ def draw_letter(c, ch, cx, base_y, size):
 
 # How each stroke's end is marked: "filled" is a solid triangle; "open" is a
 # line-only chevron (two short lines), lighter on the page.
-ARROW = {"style": "filled", "head": 6.5, "spread": 0.45, "width": 1.4}
+# James chose (2026-12-07): filled, a little smaller, backed up about one dot.
+# Open line chevrons were hard to spot on the small lowercase letters.
+ARROW = {"style": "filled", "head": 5.5, "spread": 0.45, "width": 1.4,
+         "back": 5.0}       # pt the stroke stops short of its end
 
 
 def draw_arrowhead(c, pts):

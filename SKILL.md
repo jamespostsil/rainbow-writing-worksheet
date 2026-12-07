@@ -45,6 +45,9 @@ the A and Z characters (lowercase: a and z) in black, with a rainbow and
 cloud between them. Lowercase rows sit on handwriting guide lines.
 James's choices: title and characters true black, no little rainbows by
 the title, no number badges, "following the arrows" in the instructions.
+Arrowheads: filled, a little smaller, and each stroke stops about one dot
+short of its end, so arrows don't touch the outline or each other (Y's
+middle). Open line arrows were hard to spot on the small lowercase.
 
 Numbers: `--numbers 0-10` (or a list, `--numbers 3,5,10`). With only
 `--numbers`, no letters are made; give both to mix them in one PDF.
