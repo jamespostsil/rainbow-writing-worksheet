@@ -216,11 +216,9 @@ def draw_black_image(c, path, cx, cy, w, h):
     c.drawImage(ImageReader(grey.convert("RGB")), cx - dw / 2, cy - dh / 2, dw, dh)
 
 
-def make_page(case, out):
+def draw_page(c, case):
     spec = PAGES[case]
     sizer = Sizer(case, 66.0 if case == "upper" else 50.0)
-    c = canvas.Canvas(out, pagesize=m.LETTER)
-    c.setTitle(spec["title"])
     m.text_at(c, W - 200, H - 34, "Name:", "Poppins", 12, m.INK)
     c.setStrokeColor(m.INK)
     c.setLineWidth(1)
@@ -267,13 +265,23 @@ def make_page(case, out):
         rainbow(c, rx, ry, 30, 11, 6)
         m.draw_cloud(c, rx - 63, ry - 10, 104)
     c.showPage()
+
+
+def make_pdf(cases, out):
+    """One PDF with a page per case, in order: ["upper", "lower"] makes the
+    two-page sheet that prints front and back."""
+    c = canvas.Canvas(out, pagesize=m.LETTER)
+    c.setTitle(" / ".join(PAGES[k]["title"] for k in cases))
+    for case in cases:
+        draw_page(c, case)
     c.save()
     print("wrote", out)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--case", choices=sorted(PAGES), default="upper")
+    ap.add_argument("--case", choices=sorted(PAGES) + ["both"], default="upper",
+                    help="both: capitals on page 1, lowercase on page 2 (prints front and back)")
     ap.add_argument("--out", default="rainbow-letter-alphabet.pdf")
     args = ap.parse_args()
-    make_page(args.case, args.out)
+    make_pdf(["upper", "lower"] if args.case == "both" else [args.case], args.out)

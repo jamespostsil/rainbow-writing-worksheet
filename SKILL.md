@@ -34,7 +34,11 @@ python <SKILL_DIR>/scripts/make_rainbow.py --letters ABCDE --out rainbow-writing
 ```bash
 python <SKILL_DIR>/scripts/make_alphabet_page.py --out rainbow-letter-alphabet.pdf
 python <SKILL_DIR>/scripts/make_alphabet_page.py --case lower --out rainbow-lowercase-alphabet.pdf
+python <SKILL_DIR>/scripts/make_alphabet_page.py --case both --out rainbow-alphabet-front-and-back.pdf
 ```
+
+`--case both` puts capitals on page 1 and lowercase on page 2, to print
+front and back.
 
 All 26 letters, hollow, in rows packed by each letter's real width (the
 row with narrow I and J takes six, so no letter sits alone), each with small
