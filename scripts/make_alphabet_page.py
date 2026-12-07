@@ -213,7 +213,16 @@ def draw_black_image(c, path, cx, cy, w, h):
                           min(grey.width, ink[2] + 6), min(grey.height, ink[3] + 6)))
     s = min(w / grey.width, h / grey.height)
     dw, dh = grey.width * s, grey.height * s
-    c.drawImage(ImageReader(grey.convert("RGB")), cx - dw / 2, cy - dh / 2, dw, dh)
+    # Store it at 300 dpi for its printed size, as one grey channel: the
+    # full 1600 px RGB Canva file made the two-page PDF 2.2 MB, more than the
+    # home printer could handle. (Lines stay smooth: grey keeps the edges.)
+    px = (max(1, round(dw / 72 * PRINT_DPI)), max(1, round(dh / 72 * PRINT_DPI)))
+    if px[0] < grey.width:
+        grey = grey.resize(px, Image.LANCZOS)
+    c.drawImage(ImageReader(grey), cx - dw / 2, cy - dh / 2, dw, dh)
+
+
+PRINT_DPI = 300
 
 
 def draw_page(c, case):
